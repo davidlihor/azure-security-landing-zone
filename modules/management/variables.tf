@@ -26,3 +26,8 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+variable "sentinel_customer_managed_key_enabled" {
+  type        = bool
+  default     = false
+}
