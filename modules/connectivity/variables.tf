@@ -1,0 +1,57 @@
+variable "location" {
+  type = string
+}
+
+variable "workload" {
+  type = string
+}
+
+variable "environment" {
+  type = string
+}
+
+variable "region_short" {
+  type = string
+}
+
+variable "instance" {
+  type = string
+}
+
+variable "tags" {
+  type    = map(string)
+  default = {}
+}
+
+variable "firewall_sku_tier" {
+  type = string
+}
+
+variable "log_analytics_workspace_id" {
+  type = string
+}
+
+variable "hub_address_prefix" {
+  type    = string
+  default = "10.0.0.0/23"
+}
+
+variable "idps_mode" {
+  type    = string
+  default = "Alert"
+
+  validation {
+    condition     = contains(["Off", "Alert", "Deny"], var.idps_mode)
+    error_message = "IDPS mode value must be: Off, Alert or Deny."
+  }
+}
+
+variable "threat_intelligence_mode" {
+  type    = string
+  default = "Alert"
+
+  validation {
+    condition     = contains(["Off", "Alert", "Deny"], var.threat_intelligence_mode)
+    error_message = "Threat intelligence mode value must be: Off, Alert or Deny."
+  }
+}
