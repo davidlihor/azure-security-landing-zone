@@ -12,6 +12,24 @@ resource "azurerm_firewall_policy" "this" {
       mode = var.idps_mode
     }
   }
+
+  dynamic "identity" {
+    for_each = var.firewall_sku_tier == "Premium" ? [1] : []
+    content {
+      type         = "UserAssigned"
+      identity_ids = [azurerm_user_assigned_identity.firewall_tls.id]
+    }
+  }
+
+  dynamic "tls_certificate" {
+    for_each = var.firewall_sku_tier == "Premium" && var.tls_certificate_secret_id != null ? [1] : []
+    content {
+      name                = "firewall-tls-cert"
+      key_vault_secret_id = var.tls_certificate_secret_id
+    }
+  }
+
+  depends_on = [azurerm_role_assignment.kv_secrets_user_firewall]
 }
 
 resource "azurerm_firewall" "this" {

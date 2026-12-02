@@ -32,10 +32,38 @@ variable "firewall_sku_tier" {
   type = string
 }
 
-variable "log_analytics_workspace_id" {
+variable "hub_address_prefix" {
   type = string
 }
 
-variable "hub_address_prefix" {
+variable "tls_certificate_secret_id" {
+  type    = string
+  default = null
+}
+
+variable "tfstate_resource_group_name" {
   type = string
+}
+
+variable "tfstate_storage_account_name" {
+  type = string
+}
+
+variable "tfstate_container_name" {
+  type    = string
+  default = "tfstate"
+}
+
+variable "management_tfstate_key" {
+  type    = string
+  default = "01-management.tfstate"
+}
+
+variable "private_dns_zones" {
+  type = set(string)
+  default = [
+    "privatelink.vaultcore.azure.net",
+    "privatelink.blob.core.windows.net",
+    "privatelink.monitor.azure.com"
+  ]
 }

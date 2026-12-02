@@ -13,3 +13,7 @@ output "virtual_hub_id" {
 output "firewall_private_ip" {
   value = azurerm_firewall.this.virtual_hub[0].private_ip_address
 }
+
+output "private_dns_zone_ids" {
+  value = { for k, v in azurerm_private_dns_zone.this : k => v.id }
+}

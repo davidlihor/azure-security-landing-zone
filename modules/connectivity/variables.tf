@@ -55,3 +55,17 @@ variable "threat_intelligence_mode" {
     error_message = "Threat intelligence mode value must be: Off, Alert or Deny."
   }
 }
+
+variable "tls_certificate_secret_id" {
+  type    = string
+  default = null
+}
+
+variable "private_dns_zones" {
+  type = set(string)
+  default = [
+    "privatelink.vaultcore.azure.net",
+    "privatelink.blob.core.windows.net",
+    "privatelink.monitor.azure.com"
+  ]
+}
